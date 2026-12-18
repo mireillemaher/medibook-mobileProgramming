@@ -1,5 +1,6 @@
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
+
 import '../contract/services.dart';
 import '../models/appointment.dart';
 import '../variant.dart';
@@ -10,8 +11,8 @@ class SqfliteAppointmentStore implements AppointmentStore {
   Database? _db;
 
   SqfliteAppointmentStore({DatabaseFactory? factory, String? path})
-      : _factory = factory ?? databaseFactory,
-        _path = path;
+    : _factory = factory ?? databaseFactory,
+      _path = path;
 
   Future<Database> get _database async {
     if (_db != null && _db!.isOpen) return _db!;

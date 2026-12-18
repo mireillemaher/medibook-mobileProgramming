@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../models/appointment.dart';
@@ -31,71 +32,74 @@ class _BookingScreenState extends State<BookingScreen> {
   bool _saving = false;
 
   @override
-    void dispose() {
-      _nameController.dispose();
-      _phoneController.dispose();
-      _dateController.dispose();
-      _timeController.dispose();
-      super.dispose();
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    _dateController.dispose();
+    _timeController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: today,
+      firstDate: today,
+      lastDate: DateTime(today.year + 2),
+    );
+    if (picked != null) {
+      final y = picked.year.toString().padLeft(4, '0');
+      final m = picked.month.toString().padLeft(2, '0');
+      final d = picked.day.toString().padLeft(2, '0');
+      _dateController.text = '$y-$m-$d';
     }
-
-Future<void> _pickDate() async {
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-  final picked = await showDatePicker(
-    context: context,
-    initialDate: today,
-    firstDate: today,
-    lastDate: DateTime(today.year + 2),
-  );
-  if (picked != null) {
-    final y = picked.year.toString().padLeft(4, '0');
-    final m = picked.month.toString().padLeft(2, '0');
-    final d = picked.day.toString().padLeft(2, '0');
-    _dateController.text = '$y-$m-$d';
   }
-}
 
-Future<void> _pickTime() async {
-  final picked = await showTimePicker(
-    context: context,
-    initialTime: TimeOfDay.now(),
-  );
-  if (picked != null) {
-    final h = picked.hour.toString().padLeft(2, '0');
-    final m = picked.minute.toString().padLeft(2, '0');
-    _timeController.text = '$h:$m';
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+    if (picked != null) {
+      final h = picked.hour.toString().padLeft(2, '0');
+      final m = picked.minute.toString().padLeft(2, '0');
+      _timeController.text = '$h:$m';
+    }
   }
-}
 
-Future<void> _confirm() async {
-  if (!(_formKey.currentState?.validate() ?? false)) return;
+  Future<void> _confirm() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
 
-  setState(() => _saving = true);
+    setState(() => _saving = true);
     final scope = ServiceScope.of(context);
     final appointment = Appointment(
-    doctorId: widget.doctorId,
-    doctorName: widget.doctorName,
-    patientName: _nameController.text.trim(),
-    phone: _phoneController.text.trim(),
-    date: _dateController.text.trim(),
-    time: _timeController.text.trim(),
-    userEmail: scope.auth.currentEmail ?? '',
-  );
-
-  try {
-    await scope.store.insert(appointment);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Booking saved')),
+      doctorId: widget.doctorId,
+      doctorName: widget.doctorName,
+      patientName: _nameController.text.trim(),
+      phone: _phoneController.text.trim(),
+      date: _dateController.text.trim(),
+      time: _timeController.text.trim(),
+      userEmail: scope.auth.currentEmail ?? '',
     );
+
+    try {
+      await scope.store.insert(appointment);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Booking saved')));
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const AppointmentsScreen()),
-    );
-  } finally {
-    if (mounted) setState(() => _saving = false);
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Could not save booking: $e')));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
-}
 
   @override
   Widget build(BuildContext context) {

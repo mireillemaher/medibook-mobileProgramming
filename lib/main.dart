@@ -1,6 +1,7 @@
-// Declaration: This work is my own individual submission (Student ID: 22p0220).
+//  I, Mireille Maher(22p0220), did this exam alone,without help from other students,and used AI only as allowed in section 8.1 and declared in my AI chat history.
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+
 import 'app.dart';
 import 'data/sqflite_appointment_store.dart';
 import 'firebase_options.dart';
@@ -9,9 +10,7 @@ import 'services/http_doctor_api.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(
     MediBookApp(
       auth: FirebaseAuthService(),

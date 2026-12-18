@@ -30,5 +30,7 @@ class ServiceScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(ServiceScope oldWidget) =>
-      auth != oldWidget.auth || api != oldWidget.api || store != oldWidget.store;
+      auth != oldWidget.auth ||
+      api != oldWidget.api ||
+      store != oldWidget.store;
 }

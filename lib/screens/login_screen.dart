@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../contract/services.dart';
@@ -29,9 +30,9 @@ class _LoginScreenState extends State<LoginScreen> {
           MaterialPageRoute(builder: (_) => const DoctorsScreen()),
         );
       }
-
     });
   }
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -48,13 +49,13 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       if (isRegister) {
         await auth.register(
-        _emailController.text.trim(),
-        _passwordController.text,
+          _emailController.text.trim(),
+          _passwordController.text,
         );
       } else {
         await auth.signIn(
-        _emailController.text.trim(),
-        _passwordController.text,
+          _emailController.text.trim(),
+          _passwordController.text,
         );
       }
       if (!mounted) return;
@@ -65,10 +66,10 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       setState(() => _errorMessage = e.message);
     } catch (e) {
-    if (!mounted) return;
-    setState(() => _errorMessage = e.toString());
+      if (!mounted) return;
+      setState(() => _errorMessage = e.toString());
     } finally {
-    if (mounted) setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -104,18 +105,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   key: K.email,
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Email'),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   key: K.password,
                   controller: _passwordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Password'),
                 ),
                 const SizedBox(height: 20),
                 ElevatedButton(
