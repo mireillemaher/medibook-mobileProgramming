@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 
 import 'contract/service_scope.dart';
 import 'contract/services.dart';
-//import 'screens/login_screen.dart';
+import 'screens/login_screen.dart';
 import 'theme.dart';
 
 class MediBookApp extends StatelessWidget {
