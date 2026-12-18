@@ -133,6 +133,15 @@ Widget build(BuildContext context) {
                         ),
                         isThreeLine: true,
                         onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => BookingScreen(
+                                doctorId: doctor.id,
+                                doctorName: doctor.name,
+                                city: doctor.city,
+                              ),
+                            ),
+                          );
 
                         },
                       ),

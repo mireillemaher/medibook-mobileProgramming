@@ -16,7 +16,7 @@ Future<void> main() async {
     MediBookApp(
       auth: FirebaseAuthService(),
       api: HttpDoctorApi(),
-      // store: SqfliteAppointmentStore(),
+      store: SqfliteAppointmentStore(),
     ),
   );
 }
